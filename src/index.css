@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury Interior Design System - Aura Interiors
+Sophisticated warm neutrals with muted gold accents
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 30 8% 97%;
+    --foreground: 220 13% 18%;
+
+    /* Surface Colors */
+    --card: 28 12% 95%;
+    --card-foreground: 220 13% 18%;
+
+    --popover: 30 8% 97%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Brand Identity */
+    --primary: 220 13% 18%;
+    --primary-foreground: 30 8% 97%;
+
+    --secondary: 25 15% 88%;
+    --secondary-foreground: 220 13% 18%;
+
+    /* Accent & Highlight */
+    --accent: 42 21% 58%;
+    --accent-foreground: 30 8% 97%;
+
+    --muted: 25 10% 92%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Luxury Gold Accent */
+    --gold: 42 65% 48%;
+    --gold-foreground: 220 13% 18%;
+
+    /* Warm Neutrals */
+    --warm-light: 28 20% 94%;
+    --warm-medium: 25 12% 82%;
+    --warm-dark: 220 13% 18%;
+
+    /* System Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 15% 88%;
+    --input: 25 15% 88%;
+    --ring: 42 21% 58%;
+
+    --radius: 0.75rem;
+    
+    /* Luxury Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--warm-light)), hsl(var(--background)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--accent)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--warm-light)));
+    
+    /* Elegant Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--foreground) / 0.08);
+    --shadow-gold: 0 20px 40px -10px hsl(var(--gold) / 0.15);
+    --shadow-card: 0 10px 30px -8px hsl(var(--foreground) / 0.06);
+    
+    /* Smooth Transitions */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease-out;
+  }
+
+  .dark {
+    /* Dark mode values - keeping minimal for luxury brand focus */
+    --background: 220 13% 18%;
+    --foreground: 30 8% 97%;
+    --card: 220 13% 18%;
+    --card-foreground: 30 8% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+  
+  /* Luxury Typography */
+  .font-display {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-serif {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  
+  /* Premium Animations */
+  .animate-luxury-fade {
+    animation: luxuryFade 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .animate-scale-luxury {
+    transition: var(--transition-luxury);
+  }
+  
+  .animate-scale-luxury:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Bentogrid Hover Effects */
+  .bento-item {
+    transition: var(--transition-luxury);
+    will-change: transform;
+  }
+  
+  .bento-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-luxury);
+  }
+}
+
+@keyframes luxuryFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
